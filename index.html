@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mikech76 — browser tools for scientific computing</title>
-<meta name="description" content="Browser demos that reproduce published scientific algorithms: QuTiP's Wigner function, EEG line-noise removal from MNE, and an independent codec audit. Same numbers as the reference implementations.">
+<title>NumFast — GPU compute, tested on real scientific algorithms</title>
+<meta name="description" content="NumFast is a columnar compute library for Python and JavaScript with CPU, GPU and WebAssembly backends. These browser demos port algorithms from QuTiP, MNE and a codec audit, and check the numbers against the originals.">
 <meta name="author" content="Mikech76">
 <link rel="canonical" href="https://mikech76.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mikech76 — browser tools for scientific computing">
-<meta property="og:description" content="Demos that reproduce published algorithms, checked against the reference implementations.">
+<meta property="og:title" content="NumFast — GPU compute, tested on real scientific algorithms">
+<meta property="og:description" content="Real algorithms from QuTiP and MNE, ported and checked against the reference implementations in the browser.">
 <meta property="og:url" content="https://mikech76.github.io/">
 <meta name="twitter:card" content="summary">
 <style>
@@ -55,11 +55,14 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>Browser tools for scientific computing</h1>
+  <h1>NumFast — tested on real science, not on benchmarks</h1>
   <p class="sub">
-    Small, self-contained demos that reproduce algorithms from published libraries and check the
-    numbers against the original implementations. Everything runs locally in the browser; there is
-    no backend and nothing is uploaded.
+    NumFast is a columnar compute library for Python and JavaScript, with native CPU, GPU and
+    WebAssembly backends. Instead of synthetic benchmarks we port algorithms from established
+    scientific packages and check the numbers against the originals. The demos below are those test
+    workloads, published as they are: each one runs locally in the browser, with no backend and
+    nothing uploaded. The library itself is at
+    <a href="https://github.com/numfast/numfast">github.com/numfast/numfast</a>.
   </p>
 
   <div class="grid">
@@ -95,7 +98,9 @@
   </div>
 
   <footer>
-    Source on <a href="https://github.com/mikech76">GitHub</a>. The Wigner bench is MIT, the EEG demo
+    NumFast is in development; these demos are side experiments, not the library itself.
+    Source on <a href="https://github.com/mikech76">GitHub</a> and
+    <a href="https://github.com/numfast">github.com/numfast</a>. The Wigner bench is MIT, the EEG demo
     follows the MNE and mnextend licences, ZVD Lab is an independent audit.
   </footer>
 </div>
