@@ -55,6 +55,7 @@
   .section-sub { margin: 0 0 22px; color: var(--muted); max-width: 780px; font-size: 15px; }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+  .grid.narrow { grid-template-columns: repeat(auto-fit, minmax(300px, 420px)); }
   a.card {
     display: block;
     background: var(--panel);
@@ -149,7 +150,7 @@
   <section>
     <div class="section-head"><h2>Other projects</h2><div class="rule"></div></div>
     <p class="section-sub">Things built for myself, published in case they are useful to someone else.</p>
-    <div class="grid">
+    <div class="grid narrow">
       <a class="card" href="https://github.com/mikech76/tgrelay">
         <img src="media/tgrelay.svg" alt="Diagram: Telegram talks SOCKS5 to a local relay, which speaks HTTP CONNECT to a proxy provider">
         <div class="body">
