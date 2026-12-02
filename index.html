@@ -3,105 +3,170 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NumFast — GPU compute, tested on real scientific algorithms</title>
-<meta name="description" content="NumFast is a columnar compute library for Python and JavaScript with CPU, GPU and WebAssembly backends. These browser demos port algorithms from QuTiP, MNE and a codec audit, and check the numbers against the originals.">
+<title>Mikech76 — portfolio</title>
+<meta name="description" content="Michael (Mikech76): GPU compute, developer tools and small browser apps. NumFast, scientific demos checked against QuTiP and MNE, and tgrelay.">
 <meta name="author" content="Mikech76">
 <link rel="canonical" href="https://mikech76.github.io/">
+<link rel="icon" href="media/avatar.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="NumFast — GPU compute, tested on real scientific algorithms">
-<meta property="og:description" content="Real algorithms from QuTiP and MNE, ported and checked against the reference implementations in the browser.">
+<meta property="og:title" content="Mikech76 — portfolio">
+<meta property="og:description" content="GPU compute, developer tools and small browser apps.">
 <meta property="og:url" content="https://mikech76.github.io/">
+<meta property="og:image" content="https://mikech76.github.io/media/wigner.png">
 <meta name="twitter:card" content="summary">
 <style>
   :root {
-    --bg: #eef2f8;
+    --bg: #f3f6fb;
     --panel: #ffffff;
-    --line: #d3dbe8;
-    --ink: #101722;
-    --muted: #5a6578;
-    --accent: #c46a14;
+    --line: #d5dde9;
+    --ink: #0f1622;
+    --muted: #5c6779;
+    --accent: #b8620f;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font: 16px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif;
+    font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1060px; margin: 0 auto; padding: 48px 22px 70px; }
-  h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -0.01em; }
-  .sub { margin: 0 0 34px; color: var(--muted); max-width: 720px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 56px 24px 80px; }
+
+  /* hero */
+  .hero { display: flex; align-items: center; gap: 22px; margin-bottom: 26px; }
+  .hero img { width: 92px; height: 92px; border-radius: 50%; border: 1px solid var(--line); flex: 0 0 92px; }
+  .hero h1 { margin: 0; font-size: 38px; line-height: 1.15; letter-spacing: -0.02em; }
+  .hero p { margin: 6px 0 0; color: var(--muted); font-size: 17px; }
+  .lede { margin: 0 0 10px; max-width: 760px; font-size: 17px; color: #2a3444; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 0; }
+  .links a {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 999px;
+    background: var(--panel); border: 1px solid var(--line);
+    color: var(--ink); text-decoration: none; font-size: 14px;
+  }
+  .links a:hover { border-color: var(--accent); color: var(--accent); }
+
+  section { margin-top: 56px; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+  .section-head h2 { margin: 0; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .section-head .rule { flex: 1; height: 1px; background: var(--line); }
+  .section-sub { margin: 0 0 22px; color: var(--muted); max-width: 780px; font-size: 15px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
   a.card {
     display: block;
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 16px;
     overflow: hidden;
     color: inherit;
     text-decoration: none;
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
   }
-  a.card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(16, 23, 34, 0.12); }
-  a.card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--line); }
-  .body { padding: 14px 16px 18px; }
-  .body h2 { margin: 0 0 6px; font-size: 18px; }
-  .body p { margin: 0; color: var(--muted); font-size: 14px; }
-  .tag { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--accent); }
-  footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
-  footer a { color: var(--accent); }
+  a.card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(15, 22, 34, 0.13); }
+  a.card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--line); background: #e3eaf4; }
+  .body { padding: 16px 18px 20px; }
+  .body h3 { margin: 0 0 7px; font-size: 19px; letter-spacing: -0.01em; }
+  .body p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .tag { display: inline-block; margin-top: 12px; font-size: 12.5px; color: var(--accent); }
+
+  footer { margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  footer a, .lede a, .section-sub a { color: var(--accent); }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 36px 18px 60px; }
+    .hero { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .hero h1 { font-size: 30px; }
+    .hero img { width: 72px; height: 72px; flex-basis: 72px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>NumFast — tested on real science, not on benchmarks</h1>
-  <p class="sub">
-    NumFast is a columnar compute library for Python and JavaScript, with native CPU, GPU and
-    WebAssembly backends. Instead of synthetic benchmarks we port algorithms from established
-    scientific packages and check the numbers against the originals. The demos below are those test
-    workloads, published as they are: each one runs locally in the browser, with no backend and
-    nothing uploaded. The library itself is at
-    <a href="https://github.com/numfast/numfast">github.com/numfast/numfast</a>.
+
+  <header class="hero">
+    <img src="media/avatar.svg" alt="Portrait of Michael">
+    <div>
+      <h1>Hi, I'm Michael.</h1>
+      <p>I build compute tools, and small browser apps around them.</p>
+    </div>
+  </header>
+
+  <p class="lede">
+    By day I work on <strong>NumFast</strong>, a columnar compute library for Python and JavaScript with
+    CPU, GPU and WebAssembly backends. Instead of synthetic benchmarks I port algorithms from established
+    scientific packages and check the numbers against the originals; the demos below are those test
+    workloads, published as they are. Everything runs locally in the browser, with no backend.
   </p>
 
-  <div class="grid">
-    <a class="card" href="https://mikech76.github.io/qutip-wigner/">
-      <img src="media/wigner.png" alt="Wigner function of a Schrödinger cat state on a 3D surface">
-      <div class="body">
-        <h2>Wigner bench</h2>
-        <p>QuTiP's Wigner function in the browser: 3D surface, Schrödinger cat states, import your own
-           density matrix, CPU/GPU parity table.</p>
-        <span class="tag">QuTiP · WebGPU · 460x faster than qutip.wigner</span>
-      </div>
-    </a>
-
-    <a class="card" href="https://mikech76.github.io/mne-python/">
-      <img src="media/mne.png" alt="EEG line-noise removal demo with the spectrum before and after">
-      <div class="body">
-        <h2>EEG line-noise removal</h2>
-        <p>The regression notch filter from MNE and mnextend, in the browser. Fits the line frequency
-           in 5 s windows and removes it, sample for sample.</p>
-        <span class="tag">MNE · mnextend · parity 0.0000 %</span>
-      </div>
-    </a>
-
-    <a class="card" href="https://mikech76.github.io/zvd_lab/">
-      <img src="media/zvd.png" alt="ZVD Lab audit page">
-      <div class="body">
-        <h2>ZVD Lab</h2>
-        <p>An independent audit of the 5-symbol 8×8 visual codec claim: browser plus Python, byte-exact,
-           with the numbers behind the verdict.</p>
-        <span class="tag">codec audit · byte-exact</span>
-      </div>
-    </a>
+  <div class="links">
+    <a href="https://github.com/mikech76">GitHub</a>
+    <a href="https://github.com/numfast/numfast">NumFast</a>
+    <a href="https://mikech76.goatcounter.com">stats</a>
   </div>
 
+  <section>
+    <div class="section-head"><h2>NumFast demos</h2><div class="rule"></div></div>
+    <p class="section-sub">
+      Each one reproduces an algorithm from a published package, and shows the difference from the
+      reference implementation instead of hiding it.
+    </p>
+    <div class="grid">
+      <a class="card" href="https://mikech76.github.io/qutip-wigner/">
+        <img src="media/wigner.png" alt="Wigner function of a Schrödinger cat state on a 3D surface">
+        <div class="body">
+          <h3>Wigner bench</h3>
+          <p>QuTiP's Wigner function in the browser: 3D surface, Schrödinger cat states, import your
+             own density matrix, CPU/GPU parity table.</p>
+          <span class="tag">QuTiP · WebGPU · 460x faster than qutip.wigner</span>
+        </div>
+      </a>
+
+      <a class="card" href="https://mikech76.github.io/mne-python/">
+        <img src="media/mne.png" alt="EEG line-noise removal demo with the spectrum before and after">
+        <div class="body">
+          <h3>EEG line-noise removal</h3>
+          <p>The regression notch filter from MNE and mnextend, in the browser. Fits the line frequency
+             in 5 s windows and removes it, sample for sample.</p>
+          <span class="tag">MNE · mnextend · parity 0.0000 %</span>
+        </div>
+      </a>
+
+      <a class="card" href="https://mikech76.github.io/zvd_lab/">
+        <img src="media/zvd.png" alt="ZVD Lab audit page">
+        <div class="body">
+          <h3>ZVD Lab</h3>
+          <p>An independent audit of the 5-symbol 8×8 visual codec claim: browser plus Python, byte-exact,
+             with the numbers behind the verdict.</p>
+          <span class="tag">codec audit · byte-exact</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Other projects</h2><div class="rule"></div></div>
+    <p class="section-sub">Things built for myself, published in case they are useful to someone else.</p>
+    <div class="grid">
+      <a class="card" href="https://github.com/mikech76/tgrelay">
+        <img src="media/tgrelay.svg" alt="Diagram: Telegram talks SOCKS5 to a local relay, which speaks HTTP CONNECT to a proxy provider">
+        <div class="body">
+          <h3>tgrelay</h3>
+          <p>Telegram proxy for Android and desktop. Turns a cheap HTTP CONNECT proxy into SOCKS5
+             and MTProto, with one shared proxy pool and retries. An APK for the phone, a 4.9 MB
+             binary for Windows and Linux.</p>
+          <span class="tag">Go · Android · v1.6.1</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
   <footer>
-    NumFast is in development; these demos are side experiments, not the library itself.
     Source on <a href="https://github.com/mikech76">GitHub</a> and
     <a href="https://github.com/numfast">github.com/numfast</a>. The Wigner bench is MIT, the EEG demo
-    follows the MNE and mnextend licences, ZVD Lab is an independent audit.
+    follows the MNE and mnextend licences, ZVD Lab is an independent audit, tgrelay is a personal project.
   </footer>
 </div>
 <script data-goatcounter="https://mikech76.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
