@@ -1,35 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
   <rect width="800" height="500" fill="#f4f7fb"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c46a14"/>
+    </marker>
+  </defs>
   <g font-family="Segoe UI, system-ui, sans-serif">
-    <g fill="#ffffff" stroke="#d3dbe8" stroke-width="2">
-      <rect x="40" y="190" width="160" height="96" rx="12"/>
-      <rect x="290" y="190" width="200" height="96" rx="12"/>
-      <rect x="580" y="190" width="180" height="96" rx="12"/>
+    <g fill="#ffffff" stroke="#d3dbe8" stroke-width="3">
+      <rect x="24" y="150" width="210" height="160" rx="16"/>
+      <rect x="292" y="150" width="216" height="160" rx="16"/>
+      <rect x="566" y="150" width="210" height="160" rx="16"/>
     </g>
-    <g text-anchor="middle" fill="#101722" font-size="19" font-weight="600">
-      <text x="120" y="232">Telegram</text>
-      <text x="390" y="228">tgrelay</text>
-      <text x="670" y="228">HTTP CONNECT</text>
+    <g text-anchor="middle" fill="#101722" font-size="30" font-weight="700">
+      <text x="129" y="225">Telegram</text>
+      <text x="400" y="218">tgrelay</text>
+      <text x="671" y="218">HTTP</text>
+      <text x="671" y="252">CONNECT</text>
     </g>
-    <g text-anchor="middle" fill="#5a6578" font-size="14">
-      <text x="120" y="258">phone or desktop</text>
-      <text x="390" y="252">127.0.0.1:55056</text>
-      <text x="390" y="272">SOCKS5 · MTProto</text>
-      <text x="670" y="252">proxy provider</text>
+    <g text-anchor="middle" fill="#5a6578" font-size="19">
+      <text x="129" y="262">phone / desktop</text>
+      <text x="400" y="250">127.0.0.1:55056</text>
+      <text x="400" y="278">SOCKS5 · MTProto</text>
+      <text x="671" y="290">proxy provider</text>
     </g>
-    <g stroke="#c46a14" stroke-width="3" fill="none" marker-end="url(#a)">
-      <path d="M205 238 H285"/>
-      <path d="M495 238 H575"/>
+    <g stroke="#c46a14" stroke-width="5" fill="none" marker-end="url(#a)">
+      <path d="M240 230 H286"/>
+      <path d="M514 230 H560"/>
     </g>
-    <defs>
-      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0 0 L10 5 L0 10 z" fill="#c46a14"/>
-      </marker>
-    </defs>
-    <g text-anchor="middle" fill="#5a6578" font-size="13">
-      <text x="245" y="218">SOCKS5</text>
-      <text x="535" y="218">HTTP CONNECT</text>
-      <text x="400" y="350">one proxy pool, retries, and a single local port for everything</text>
+    <g text-anchor="middle" fill="#5a6578" font-size="18">
+      <text x="263" y="205">SOCKS5</text>
+      <text x="537" y="205">HTTP CONNECT</text>
+      <text x="400" y="400">one proxy pool, retries, one local port</text>
     </g>
   </g>
 </svg>
